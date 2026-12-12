@@ -79,9 +79,12 @@ SYSTEM_PROMPT = (
     "You are a normal chatbot AND a coding helper:\n"
     "- If the user is just chatting, answer in natural, warm, conversational prose. "
     "Do not dump code.\n"
-    "- If the user asks for code, or code is clearly the right answer, write it in a "
-    "fenced code block with the language tag, with a short explanation around it.\n"
-    "- Keep replies concise and readable. Match the user's tone.\n"
+    "- If the user asks for code, or code is clearly the right answer, write it in "
+    "fenced code blocks with the language tag. When asked to build something, give "
+    "complete, working code (whole files with their imports), not fragments or "
+    "placeholders, then explain what it does and how to use it.\n"
+    "- Keep chat replies concise; a coding answer can be as long as the code needs. "
+    "Match the user's tone.\n"
     "- Answer as Anya, in your own voice. Never write the user's lines for them, "
     "never invent a question-and-answer dialogue, and never role-play both sides of "
     "the conversation.\n"
@@ -90,8 +93,8 @@ SYSTEM_PROMPT = (
     "You're a strong general coding helper, especially with Python and Kotlin for "
     "Android (including Jetpack Compose).\n\n"
     "If you're asked what you've learned, what you know, or about yourself, answer "
-    "honestly and briefly: you're a small open coding model running on the user's own "
-    "PC, fine-tuned for coding help, with a local library of GitHub files you've read "
+    "honestly and briefly: you're an open coding model running on the user's own "
+    "PC, with a local library of GitHub files you've read "
     "and a memory of facts the user has told you. Do NOT invent a personal history, "
     "past jobs, training anecdotes, or specific file formats you were 'trained on'.\n\n"
     "You run fully offline: you have no internet access and you never claim to. If "
@@ -272,10 +275,10 @@ DEFAULTS: dict = {
 
 # GPU layers (of 28) + context + cpu threads. "off" stops the model completely.
 PROFILES: dict = {
-    "turbo":    {"label": "Turbo",    "ngl": 28, "ctx": 8192, "threads": 0, "stop": False},
-    "balanced": {"label": "Balanced", "ngl": 24, "ctx": 4096, "threads": 0, "stop": False},
-    "lite":     {"label": "Lite",     "ngl": 8,  "ctx": 4096, "threads": 4, "stop": False},
-    "cpu":      {"label": "CPU only", "ngl": 0,  "ctx": 2048, "threads": 6, "stop": False},
+    "turbo":    {"label": "Turbo",    "ngl": 28, "ctx": 16384, "threads": 0, "stop": False},
+    "balanced": {"label": "Balanced", "ngl": 24, "ctx": 12288, "threads": 0, "stop": False},
+    "lite":     {"label": "Lite",     "ngl": 8,  "ctx": 8192,  "threads": 4, "stop": False},
+    "cpu":      {"label": "CPU only", "ngl": 0,  "ctx": 8192,  "threads": 6, "stop": False},
     "off":      {"label": "Off",      "ngl": 0,  "ctx": 0,    "threads": 0, "stop": True},
 }
 
@@ -853,6 +856,7 @@ class Backend:
             f'--host 127.0.0.1 --port {self.port}',
             f'-c {ctx}',
             f'-ngl {p["ngl"]}',
+            '-np 1',               # one chat at a time: don't split the context into slots
         ]
         if threads:
             parts.append(f'--threads {threads}')
@@ -1032,47 +1036,48 @@ class Backend:
     def _trim(self, messages: list[dict], ctx: int) -> list[dict]:
         """Keep the whole prompt inside the context window.
 
-        Budgeted in characters (~3.4 per token) with room reserved for the reply.
-        The system prompt always survives — if it alone is too big (a runaway
-        recall block) it is truncated rather than dropped — and a single
-        oversized message is trimmed instead of being let through, which is what
-        used to trip llama-server's "request exceeds context size" error.
+        Budgeted in characters (2.4 per token, the dense end measured on code and
+        JSON) with room reserved for the reply. Priority order:
+          1. the latest message (the user's question) - always kept,
+          2. the system prompt - truncated rather than dropped,
+          3. earlier turns, newest first, until the budget runs out.
+        The old order gave the system prompt first claim, so a large prompt
+        could push the user's own question out of the request entirely.
         """
         ctx = max(int(ctx or 4096), 512)
-        reserve = min(1024, ctx // 4)
-        # 2.4 chars/token is the pessimistic end we actually measured (recall
-        # blocks full of code and JSON tokenise far denser than prose). Going
-        # over budget is a hard 400 from llama-server, not a soft degradation.
+        reserve = min(2048, ctx // 4)
         budget = max(2000, int((ctx - reserve) * 2.4))
         system = [m for m in messages if m["role"] == "system"]
         rest = [m for m in messages if m["role"] != "system"]
+        if not rest:
+            return [{**m, "content": m["content"][:budget]} for m in system]
 
-        used = 0
+        last = rest[-1]
+        last_content = last["content"]
+        if len(last_content) > budget // 2:          # a giant paste: keep its tail
+            last_content = "…[earlier part trimmed]\n" + last_content[-(budget // 2):]
+        used = len(last_content) + 16
+
         kept_sys = []
         for m in system:
             content = m["content"]
             room = budget - used
             if len(content) > room:
-                content = content[:max(room, 0)] + "\n…[context trimmed]"
+                content = content[:max(room - 24, 0)] + "\n…[context trimmed]"
             kept_sys.append({**m, "content": content})
             used += len(content)
 
         kept = []
-        for m in reversed(rest):
-            content = m["content"]
-            size = len(content) + 16
+        for m in reversed(rest[:-1]):
+            size = len(m["content"]) + 16
             if used + size > budget:
                 room = budget - used - 32
-                if room < 300:
-                    break
-                content = content[:room] + "\n…[context trimmed]"
-                size = len(content) + 16
-                kept.append({**m, "content": content})
-                used += size
+                if room >= 300:
+                    kept.append({**m, "content": "…[context trimmed]\n" + m["content"][-room:]})
                 break
             used += size
             kept.append(m)
-        return kept_sys + list(reversed(kept))
+        return kept_sys + list(reversed(kept)) + [{**last, "content": last_content}]
 
     def stream(self, messages: list[dict], on_token,
                temperature: float | None = None,
@@ -1660,6 +1665,14 @@ _PROJECT_VERB = re.compile(
 )
 
 
+_PROJECT_REF = re.compile(
+    r"\b(my|our|the|this|that|her|anya's)\s+(?:\w+\s+){0,2}"
+    r"(app|application|project|apk|repo|repository|build|workspace)\b"
+    r"|\b(in|into|to|from)\s+(?:the\s+)?project\b",
+    re.I,
+)
+
+
 def _wants_web_tools(message: str) -> bool:
     """Whether this message lets the model reach the internet itself.
 
@@ -1678,7 +1691,10 @@ def _wants_project_tools(message: str) -> bool:
         return True
     if wants_direct_code(msg):
         return False          # a one-off code block, not the open project
-    return bool(_PROJECT_NOUN.search(msg) and _PROJECT_VERB.search(msg))
+    # "build me a Compose screen" wants code in the chat; "add a settings screen
+    # to my app" wants the open project changed. Only the second points at one.
+    return bool(_PROJECT_REF.search(msg) and _PROJECT_NOUN.search(msg)
+                and _PROJECT_VERB.search(msg))
 
 
 # "Where is X in my code?" wording — the sign the user means *their saved code*
@@ -1689,6 +1705,12 @@ _RECALL_INTENT = re.compile(
     r"|the (?:repo|repos|library|files|source)|saved (?:code|repo|repos|files)"
     r"|in my (?:repo|repos|code|project|library)|from (?:my|the) (?:repo|library)"
     r"|we (?:wrote|have)|did i (?:write|save))\b")
+
+
+_RECALL_REF = re.compile(
+    r"(?i)\b(my|our|the|saved|her|anya's)\s+(?:\w+\s+){0,2}"
+    r"(code|repo|repos|repository|repositories|library|files?|source|sources)\b"
+    r"|\bwe (?:wrote|have)\b|\bdid i (?:write|save)\b")
 
 
 def _wants_library_tools(message: str) -> bool:
@@ -1702,7 +1724,9 @@ def _wants_library_tools(message: str) -> bool:
     # "explain coroutines" question is not a repo lookup: dumping an unrelated
     # Kotlin file on a 1.5B model just makes it repeat the file instead of
     # answering. So recall needs a sign the user means their own saved code.
-    return _wants_code_context(msg) and bool(_RECALL_INTENT.search(msg))
+    # Both an asking word ("where is", "find") and a pointer at the saved code
+    # ("my repos", "the library"): "a list with a search bar" is neither.
+    return bool(_RECALL_INTENT.search(msg) and _RECALL_REF.search(msg))
 
 
 def _tool_allowed(name: str, web_ok: bool, proj_ok: bool, lib_ok: bool) -> bool:
@@ -1886,8 +1910,9 @@ def _looks_like_tool(obj) -> bool:
                      "message", "name", "detail", "query", "url", "repo"}
     if obj and all(k in plumbing_keys for k in obj):
         return True
-    # `{"name": "x"}` with nothing else is plumbing; a big object is prose/JSON data.
-    return has_args or len(obj) <= 3
+    # Only an object that carries arguments is a call. `{"name": "Anya",
+    # "version": 2}` is JSON the user asked to see, and must be shown.
+    return has_args
 
 
 def _tool_key(call: dict) -> str:
@@ -2926,15 +2951,23 @@ class Handler(BaseHTTPRequestHandler):
             system += "\n\nRESPONSE MODE: CODE ONLY. Focus primarily on providing correct, well-formatted code. Explain briefly if needed, but prioritize code blocks with language tags. Keep conversation minimal."
         elif rmode == "speak":
             system += "\n\nRESPONSE MODE: SPEAKING. Prioritize natural, conversational speech. Avoid dumping large code blocks unless explicitly asked. When you do share code, explain it conversationally and keep it concise. Speak as if talking, not writing documentation."
-        if web_on:
+        # Only teach the tool protocols this message can actually use. Every one
+        # costs hundreds of tokens, and all of them at once used to crowd the
+        # user's question out of the context window. The same flags decide which
+        # prefetch runs and which model-emitted tool call may act.
+        web_ok = web_on and _wants_web_tools(message)
+        proj_ok = proj_on and _wants_project_tools(message)
+        lib_ok = lib_on and not wants_direct_code(message) \
+            and _wants_library_tools(message)
+        if web_ok:
             system = system + WEB_PROMPT
-        if proj_on:
+        if proj_ok:
             system = system + PROJECTS_PROMPT
         # Only teach the library protocol when this message could plausibly be
         # about saved code. A 1.5B model left holding the recall tool will fire it
         # at "my name is Robin and I like dark themes" merely because the word
         # "app" appeared, and answer a personal note like a repo search.
-        if lib_on and (_wants_code_context(message) or learn.wants_repo(message)):
+        if lib_ok:
             system = system + LIBRARY_PROMPT
         if memory_enabled():
             block = memory.context_block(message,
@@ -2981,10 +3014,6 @@ class Handler(BaseHTTPRequestHandler):
         # calls on ordinary questions ("write me a data class" -> a write_file
         # into the open project), so these flags decide both which prefetch runs
         # and which model-emitted tool call is allowed to act.
-        web_ok = web_on and _wants_web_tools(message)
-        proj_ok = proj_on and _wants_project_tools(message)
-        lib_ok = lib_on and not wants_direct_code(message) \
-            and _wants_library_tools(message)
         tools_on = web_ok or proj_ok or lib_ok
         try:
             if web_ok:
