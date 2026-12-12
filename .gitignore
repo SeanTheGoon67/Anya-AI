@@ -1,27 +1,39 @@
-# --- runtime state the app creates on first run (never commit these) ---
-anya-ui/anya_chats.db
-anya-ui/anya_chats.db-*
-anya-ui/config.json
-anya-ui/approvals.json
-anya-ui/current.txt
+# Anya-AI: only source, docs, launchers and build recipes are tracked.
+# Everything else (models, adapters, datasets, chats, keys, logs) stays on this PC.
+/*
+!/.gitignore
+!/.gitattributes
+!/*.md
+!/Modelfile
+!/VERSION
+!/*.cmd
+!/*.ps1
+!/anya.ico
+!/anya.png
+!/index.html
 
-# --- heavy local artifacts: weights, adapters, generated data, logs ---
-models/
-lora/
-logs/
-dataset/*.jsonl
-*.gguf
+!/anya-ui/
+/anya-ui/*
+!/anya-ui/*.py
+!/anya-ui/index.html
+!/anya-ui/README.md
+!/anya-ui/start.ps1
+!/anya-ui/config.example.json
+!/anya-ui/site_templates/
 
-# --- third-party helper binaries downloaded on demand (cloudflared tunnel) ---
-tools/cloudflared/
+!/tools/
+/tools/*
+!/tools/*.py
+!/tools/*.ps1
 
-# --- python ---
+!/dataset/
+/dataset/*
+!/dataset/*.py
+!/dataset/dataset_info.json
+
+!/train/
+!/vscode/
+
 __pycache__/
-**/__pycache__/
 *.pyc
-
-# --- editors / OS ---
-.vscode/
-Thumbs.db
-desktop.ini
-.DS_Store
+/tools/convert_hf_to_gguf.py

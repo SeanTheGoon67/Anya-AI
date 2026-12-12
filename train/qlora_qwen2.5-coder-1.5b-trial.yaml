@@ -1,0 +1,45 @@
+### Qwen2.5-Coder-1.5B-Instruct QLoRA - trial runs
+### Run:  llamafactory-cli train train/qlora_qwen2.5-coder-1.5b-trial.yaml
+
+### model
+model_name_or_path: Qwen/Qwen2.5-Coder-1.5B-Instruct
+trust_remote_code: true
+
+### method
+stage: sft
+do_train: true
+finetuning_type: lora
+lora_rank: 32
+lora_alpha: 64
+lora_target: all
+quantization_bit: 4
+
+### dataset
+dataset: all_full
+dataset_dir: dataset
+template: qwen
+cutoff_len: 1024
+overwrite_cache: true
+preprocessing_num_workers: 2
+
+### output
+output_dir: lora/qwen2.5-coder-1.5b-trial
+logging_steps: 5
+save_steps: 200
+plot_loss: true
+overwrite_output_dir: true
+
+### training
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 8
+learning_rate: 5.0e-5
+num_train_epochs: 3.0
+lr_scheduler_type: cosine
+warmup_ratio: 0.03
+bf16: true
+gradient_checkpointing: true
+ddp_timeout: 180000000
+
+### memory helpers
+flash_attn: auto
+report_to: none

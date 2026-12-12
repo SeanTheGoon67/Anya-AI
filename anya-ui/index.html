@@ -23,7 +23,6 @@
   --mono:"Cascadia Code","JetBrains Mono",Consolas,"SF Mono",Menlo,monospace;
   color-scheme:dark;
 }
-
 /* ---- themes, like Discord Nitro's extras. Each restyles the whole app by
    overriding CSS variables on <html> (data-theme). Accent themes swap the accent
    family only; the "full" themes also repaint every surface. ---- */
@@ -42,7 +41,6 @@
 [data-theme=latte]{color-scheme:light;--bg:#f4f4f7;--panel:#fff;--panel2:#f0f0f4;--panel3:#e6e6ec;--border:#dcdce4;--border2:#c9c9d4;--text:#1c1c22;--muted:#5a5a68;--dim:#8a8a99;--accent:#7c5cff;--accent2:#6d4dff;--accent-deep:#5b3fe0;--brand:#ec4899;--accent-rgb:124,92,255;--topbar-bg:rgba(255,255,255,.78);--code-bg:#f6f6fb;--code-head:#ececf3;--code-fg:#2a2a33;--inline-code:#a21caf;--well:#f2f2f7;--scroll:#c9c9d4;--scroll-hover:#b3b3c0;--meter2:#ec4899;--danger-soft:#fdeaea;--bad-rgb:220,38,38;--err-text:#b91c1c;--err-log:#b91c1c;--ok:#059669;--warn:#d97706;--bad:#dc2626}
 [data-theme=daylight]{color-scheme:light;--bg:#faf7f2;--panel:#fffdf9;--panel2:#f6f1e9;--panel3:#ece5d9;--border:#e2d9c9;--border2:#d0c4b0;--text:#2a2519;--muted:#6b6151;--dim:#9a8f7c;--accent:#f59e0b;--accent2:#b45309;--accent-deep:#d97706;--brand:#f472b6;--accent-rgb:245,158,11;--topbar-bg:rgba(255,253,249,.8);--code-bg:#fbf7ef;--code-head:#f1e9db;--code-fg:#3a3223;--inline-code:#b45309;--well:#f7f2e8;--scroll:#d8cdb8;--scroll-hover:#c4b79e;--meter2:#f472b6;--danger-soft:#fbeaea;--bad-rgb:185,28,28;--err-text:#b91c1c;--err-log:#b91c1c;--ok:#047857;--warn:#b45309;--bad:#b91c1c}
 [data-theme=arctic]{color-scheme:light;--bg:#eef4fa;--panel:#fff;--panel2:#e8f0f8;--panel3:#dbe7f4;--border:#d3e0ee;--border2:#bcd0e5;--text:#12202e;--muted:#4e6274;--dim:#7d90a2;--accent:#0ea5e9;--accent2:#0369a1;--accent-deep:#0284c7;--brand:#22d3ee;--accent-rgb:14,165,233;--topbar-bg:rgba(255,255,255,.8);--code-bg:#f2f7fc;--code-head:#e4eef8;--code-fg:#17293a;--inline-code:#0369a1;--well:#eef4fb;--scroll:#c3d5e8;--scroll-hover:#aac4dd;--meter2:#22d3ee;--danger-soft:#fdeaea;--bad-rgb:185,28,28;--err-text:#b91c1c;--err-log:#b91c1c;--ok:#047857;--warn:#b45309;--bad:#b91c1c}
-
 /* a smooth cross-fade when the theme changes, plus a soft ambient accent glow */
 body.theme-anim,body.theme-anim *{transition:background-color .32s ease,border-color .32s ease,color .32s ease,box-shadow .32s ease !important}
 body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
@@ -63,9 +61,7 @@ button{cursor:pointer;border:none;background:none}
 ::-webkit-scrollbar-track{background:transparent}
 ::-webkit-scrollbar-thumb{background:var(--scroll);border-radius:8px;border:2px solid var(--bg)}
 ::-webkit-scrollbar-thumb:hover{background:var(--scroll-hover)}
-
 .app{display:flex;height:100vh;height:100dvh}
-
 /* ---------------- sidebar ---------------- */
 .sidebar{
   width:276px;flex:none;display:flex;flex-direction:column;
@@ -127,7 +123,6 @@ button{cursor:pointer;border:none;background:none}
 .meter i.a{background:linear-gradient(90deg,var(--accent),var(--accent2))}
 .meter i.b{background:var(--meter2)}
 .meter-row{display:flex;justify-content:space-between;font-size:11px;color:var(--dim)}
-
 /* ---------------- main ---------------- */
 .main{flex:1;display:flex;flex-direction:column;min-width:0;position:relative}
 .topbar{
@@ -155,10 +150,8 @@ button{cursor:pointer;border:none;background:none}
 .dot.off{background:var(--dim)}
 .dot.err{background:var(--bad)}
 @keyframes pulse{50%{opacity:.32}}
-
 .stream{flex:1;overflow-y:auto;scroll-behavior:smooth}
 .wrap{max-width:820px;margin:0 auto;padding:26px 22px 30px}
-
 .msg{display:flex;gap:14px;margin-bottom:26px;animation:rise .28s ease}
 @keyframes rise{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
 .msg .av{
@@ -201,7 +194,6 @@ button{cursor:pointer;border:none;background:none}
   background:rgba(var(--bad-rgb),.09);border:1px solid rgba(var(--bad-rgb),.3);
   color:var(--err-text);padding:12px 14px;border-radius:var(--radius-sm);font-size:13.5px;
 }
-
 /* empty state */
 .empty{max-width:660px;margin:0 auto;padding:11vh 22px 0;text-align:center}
 .empty .logo{
@@ -222,7 +214,6 @@ button{cursor:pointer;border:none;background:none}
 .chip-btn:hover{border-color:var(--accent);background:var(--panel2);color:var(--text);transform:translateY(-1px)}
 .chip-btn b{display:block;color:var(--text);font-weight:620;margin-bottom:2px;font-size:13.5px}
 @media(max-width:640px){.chips{grid-template-columns:1fr}}
-
 /* composer */
 .composer{padding:0 22px 22px}
 .composer-in{
@@ -268,7 +259,6 @@ button{cursor:pointer;border:none;background:none}
 .mic:disabled{opacity:.4;cursor:not-allowed}
 .speaker{color:var(--accent)}
 .foot-note{max-width:820px;margin:9px auto 0;text-align:center;font-size:11.5px;color:var(--dim)}
-
 /* ---------------- slide-over panel ---------------- */
 .backdrop{
   position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;
@@ -362,7 +352,6 @@ input[type=range]::-webkit-slider-thumb{
   transition:transform .25s,opacity .25s;opacity:0;box-shadow:0 10px 34px rgba(0,0,0,.5);
 }
 .toast.show{transform:translate(-50%,0);opacity:1}
-
 /* --------------------------------------------------- web browsing */
 .pill.on{border-color:var(--accent);color:var(--accent2);background:var(--accent-soft)}
 .tool-step{
@@ -377,7 +366,6 @@ input[type=range]::-webkit-slider-thumb{
 .tool-step .what{color:var(--text)}
 .tool-step .when{color:var(--dim);max-width:320px;overflow:hidden;
   text-overflow:ellipsis;white-space:nowrap}
-
 /* --------------------------------------------------------- projects */
 .pcard{background:var(--panel2);border:1px solid var(--border);border-radius:12px;
   padding:12px 13px;margin-bottom:9px;cursor:pointer}
@@ -443,7 +431,6 @@ input[type=range]::-webkit-slider-thumb{
 .switch input{width:16px;height:16px;flex:none;accent-color:var(--accent);cursor:pointer}
 .switch .sub{display:block;font-size:11.5px;color:var(--dim);margin-top:2px}
 .toast.bad{border-color:rgba(var(--bad-rgb),.4);color:var(--err-text)}
-
 /* --------------------------------------------------- themes tab */
 .theme-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .theme-card{
@@ -470,7 +457,6 @@ input[type=range]::-webkit-slider-thumb{
   border:2px solid var(--panel);box-shadow:0 0 0 1px var(--border2);transition:transform .12s}
 .accent-swatches .swatch:hover{transform:scale(1.14)}
 .accent-swatches .swatch.on{box-shadow:0 0 0 2px var(--text)}
-
 /* ------------------------------------------------ phone & updates (settings) */
 .qrbox{
   margin:0 auto;width:max-content;padding:12px;border-radius:14px;background:#fff;
@@ -480,14 +466,12 @@ input[type=range]::-webkit-slider-thumb{
 .mono-in{font-family:var(--mono);font-size:12.5px}
 .update-ok{color:var(--ok)}
 .update-new{color:var(--accent2);font-weight:600}
-
 /* ------------------------------------------------ the little drawer scrim */
 .scrim{
   position:fixed;inset:0;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;
   transition:opacity .2s;z-index:35;
 }
 .scrim.show{opacity:1;pointer-events:auto}
-
 /* ================================================================ mobile ==
    Below ~860px Anya turns into an app: the sidebar becomes a drawer, the
    top bar drops its labels, the composer sits clear of the phone's home bar,
@@ -557,7 +541,6 @@ body{overscroll-behavior-y:none}
 </head>
 <body>
 <div class="app">
-  <!-- ============ sidebar ============ -->
   <aside class="sidebar" id="sidebar">
     <div class="brand">
       <div class="brand-mark"><img src="/anya.png" alt="Anya"></div>
@@ -581,13 +564,16 @@ body{overscroll-behavior-y:none}
       <div class="foot-status"><span class="dot" id="footDot"></span><span id="footTxt">connecting…</span></div>
     </div>
   </aside>
-
-  <!-- ============ main ============ -->
   <main class="main">
     <header class="topbar">
       <button class="icon-btn" id="toggleSidebar" title="Toggle sidebar">☰</button>
       <div class="chat-title" id="chatTitle">New chat</div>
       <div class="top-right">
+        <select id="respMode" title="Response style" style="padding:4px 8px;border-radius:8px;background:var(--panel);color:var(--text);border:1px solid var(--border);height:28px;font-size:12px">
+          <option value="auto">Auto</option>
+          <option value="code">Code</option>
+          <option value="speak">Speak</option>
+        </select>
         <button class="pill" id="updateBtn" title="An update is available" style="display:none">
           <span>⬆</span><span class="lbl">Update</span>
         </button>
@@ -609,7 +595,6 @@ body{overscroll-behavior-y:none}
         </button>
       </div>
     </header>
-
     <div class="stream" id="stream">
       <div class="empty" id="empty">
         <div class="logo"><img src="/anya.png" alt="Anya"></div>
@@ -625,7 +610,6 @@ body{overscroll-behavior-y:none}
         </div>
       </div>
     </div>
-
     <div class="composer">
       <div class="composer-in">
         <textarea id="input" rows="1" placeholder="Message Anya…  (Enter to send, Shift+Enter for a new line)"></textarea>
@@ -643,8 +627,6 @@ body{overscroll-behavior-y:none}
     </div>
   </main>
 </div>
-
-<!-- ============ slide-over ============ -->
 <div class="scrim" id="sideScrim"></div>
 <div class="backdrop" id="backdrop"></div>
 <div class="panel" id="panel">
@@ -662,7 +644,6 @@ body{overscroll-behavior-y:none}
     <button class="tab" data-tab="settings">Settings</button>
   </div>
   <div class="panel-body">
-    <!-- power tab -->
     <div id="tab-power">
       <div class="sec-nav" id="powerNav">
         <button data-go="secProfile" class="on">Profile</button>
@@ -682,7 +663,6 @@ body{overscroll-behavior-y:none}
           <i>everything</i>, press <b>Off</b> (or set Auto-unload below).</div>
         <div class="busy-bar" id="busyBar" style="display:none"><i></i></div>
       </div>
-
       <div class="sec" id="secModel">
         <label>Model</label>
         <div class="field">
@@ -699,7 +679,6 @@ body{overscroll-behavior-y:none}
           new model's layer count — a bigger model needs a lower profile to stay in VRAM.</div>
         <div class="busy-bar" id="modelBusy" style="display:none"><i></i></div>
       </div>
-
       <div class="sec" id="secTune">
         <label>Fine tune</label>
         <div class="slider-row">
@@ -734,7 +713,6 @@ body{overscroll-behavior-y:none}
         <button class="btn full primary" id="applyCustom" style="margin-top:14px">Apply custom</button>
         <div class="note">Fewer CPU threads (~2–4) keeps games smooth when Anya is on the CPU.</div>
       </div>
-
       <div class="sec" id="secNow">
         <label>Right now</label>
         <div class="gauges">
@@ -754,7 +732,6 @@ body{overscroll-behavior-y:none}
           </div>
         </div>
       </div>
-
       <div class="sec" id="secUnload">
         <label>Auto-unload</label>
         <div class="field">
@@ -769,8 +746,6 @@ body{overscroll-behavior-y:none}
         <div class="note">Unloading frees VRAM when you walk away; she reloads on your next message.</div>
       </div>
     </div>
-
-    <!-- memory tab -->
     <div id="tab-memory" style="display:none">
       <div class="tip">This is Anya's long-term memory of <b>you</b> — a short list of facts she
         carries into every chat. She learns them as you talk, and you can add or delete any of
@@ -800,8 +775,6 @@ body{overscroll-behavior-y:none}
         <div id="memList"><div class="note">Nothing remembered yet.</div></div>
       </div>
     </div>
-
-    <!-- settings tab -->
     <div id="tab-themes" style="display:none">
       <div class="tip">Restyle the whole app, the way Discord Nitro adds extra themes.
         Pick a preset below or set your own accent colour — it all applies instantly and is
@@ -822,7 +795,6 @@ body{overscroll-behavior-y:none}
         <div class="accent-swatches" id="accentSwatches"></div>
       </div>
     </div>
-
     <div id="tab-settings" style="display:none">
       <div class="tip">These choices are stored on this PC in <code>config.json</code> and
         apply to your <b>next</b> message. The switches decide what Anya is allowed to do;
@@ -964,7 +936,6 @@ body{overscroll-behavior-y:none}
         <div class="note" id="saveNote"></div>
         <div class="note" id="aboutLine" style="margin-top:10px"></div>
       </div>
-
       <div class="sec" id="secRemote">
         <label>Phone access</label>
         <label class="switch">
@@ -1012,7 +983,6 @@ body{overscroll-behavior-y:none}
             to reach her from anywhere; it makes a temporary <b>trycloudflare.com</b> address.</div>
         </div>
       </div>
-
       <div class="sec" id="secPhoneApp">
         <label>Phone app (APK)</label>
         <div class="note" id="phoneNote">Not built yet.</div>
@@ -1038,7 +1008,6 @@ body{overscroll-behavior-y:none}
           code to install, then enter the address and key from <b>Phone access</b> above.
           The first build takes a couple of minutes; later ones are quick.</div>
       </div>
-
       <div class="sec" id="secUpdate">
         <label>Updates</label>
         <div class="note" id="updateNote">Not checked yet.</div>
@@ -1053,8 +1022,6 @@ body{overscroll-behavior-y:none}
           adapters, training data or library. Anya restarts afterwards.</div>
       </div>
     </div>
-
-    <!-- library tab -->
     <div id="tab-library" style="display:none">
       <div class="sec">
         <label>Read a repository</label>
@@ -1068,7 +1035,6 @@ body{overscroll-behavior-y:none}
           Reading a repo does <b>not</b> retrain her; press <b>Export dataset</b> to turn the
           saved files into training data you can fine-tune on later.</div>
       </div>
-
       <div class="sec">
         <label>Library</label>
         <div id="libList"><div class="note">Nothing saved yet.</div></div>
@@ -1077,14 +1043,11 @@ body{overscroll-behavior-y:none}
         </div>
         <div class="note" id="libExportNote"></div>
       </div>
-
       <div class="sec" id="libDetail" style="display:none">
         <label id="ldTitle">Repo</label>
         <div id="ldBody"></div>
       </div>
     </div>
-
-    <!-- site tab -->
     <div id="tab-site" style="display:none">
       <div class="sec">
         <label>GitHub Pages</label>
@@ -1106,37 +1069,30 @@ body{overscroll-behavior-y:none}
         <div class="viewer" id="siteHtmlPrev" style="max-height:280px;white-space:pre-wrap"></div>
       </div>
     </div>
-
-    <!-- projects tab -->
     <div id="tab-projects" style="display:none">
       <div class="sec">
         <label>Right now</label>
         <div id="curWork" class="note">Nothing yet.</div>
       </div>
-
       <div class="sec">
         <label>New project</label>
         <div class="field"><input id="projName" placeholder="Name, e.g. Dice roller" spellcheck="false"></div>
         <button class="btn full primary" id="createProj" style="margin-top:10px">Create Android app</button>
         <div class="note" id="projRootNote"></div>
       </div>
-
       <div class="sec" id="approvalsSec" style="display:none">
         <label>Waiting for your approval</label>
         <div id="approvals"></div>
       </div>
-
       <div class="sec">
         <label>Projects</label>
         <div class="note" id="projSummary" style="margin-top:0;margin-bottom:10px"></div>
         <div id="projList"><div class="note">No projects yet.</div></div>
       </div>
-
       <div class="sec" id="projDetail" style="display:none">
         <label id="pdTitle">Project</label>
         <div id="pdBody"></div>
       </div>
-
       <div class="sec">
         <label>Recent activity</label>
         <div id="activity" class="feed"><div class="note">Nothing yet — everything Anya does shows up here.</div></div>
@@ -1144,14 +1100,11 @@ body{overscroll-behavior-y:none}
     </div>
   </div>
 </div>
-
 <div class="toast" id="toast"></div>
-
 <script>
 "use strict";
 const $  = (s,r=document)=>r.querySelector(s);
 const $$ = (s,r=document)=>[...r.querySelectorAll(s)];
-
 const state = {
   sessionId: null,
   messages: [],
@@ -1173,7 +1126,6 @@ const state = {
   libDoc: null,        // its full detail (file listing…)
   libLog: "",          // the last "read a repo" progress log
 };
-
 /* ---------------------------------------------------------------- helpers */
 function toast(msg, bad=false){
   const t=$("#toast"); t.textContent=msg; t.className="toast show"+(bad?" bad":"");
@@ -1190,7 +1142,6 @@ function fmtTime(ts){
 }
 function gb(mb){ return (mb/1024).toFixed(1)+" GB"; }
 function fmtBytes(n){ n=+n||0; return n>=1048576 ? (n/1048576).toFixed(1)+" MB" : Math.max(1,Math.round(n/1024))+" KB"; }
-
 /* ------------------------------------------------------------ markdown */
 function inlineMd(s){
   s = esc(s);
@@ -1237,7 +1188,6 @@ function md(src){
   flush();
   return out;
 }
-
 /* ------------------------------------------------------------- api calls */
 async function api(path, opts){
   const r = await fetch(path, opts);
@@ -1247,13 +1197,11 @@ async function api(path, opts){
   return obj;
 }
 const jpost = (p,b)=>api(p,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b||{})});
-
 /* -------------------------------------------------------------- rendering */
 const streamEl=$("#stream");
 /* The starter questions in the welcome screen, captured once so a re-rendered
    empty state (New chat) shows the same buttons instead of an empty grid. */
 const CHIPS_HTML = ($("#chips") || {}).innerHTML || "";
-
 function msgNode(role, text){
   const wrap=document.createElement("div");
   wrap.className="msg "+(role==="user"?"me":"any");
@@ -1266,7 +1214,6 @@ function msgNode(role, text){
   else t.innerHTML=md(text);
   return wrap;
 }
-
 function addMsg(role, text){ 
   hideEmpty();
   const n=msgNode(role,text);
@@ -1311,7 +1258,6 @@ streamEl.addEventListener("click",e=>{
   $("#input").value=b.dataset.q; autosize(); send();
   closeDrawer();
 });
-
 function renderThread(){ 
   streamEl.innerHTML="";
   const empty=document.createElement("div");
@@ -1324,7 +1270,6 @@ function renderThread(){
   hideEmpty();
   for(const m of state.messages) addMsg(m.role,m.content);
 }
-
 /* ---------------------------------------------------------------- sessions */
 async function loadSessions(q=""){
   try{
@@ -1361,7 +1306,6 @@ $("#sessions").addEventListener("click",async e=>{
   }
   await openSession(id);
 });
-
 async function openSession(id){
   if(state.streaming) return toast("Wait for her to finish first",true);
   try{
@@ -1373,7 +1317,6 @@ async function openSession(id){
     closeDrawer();
   }catch(e){ toast(e.message,true); }
 }
-
 function newChat(){
   state.sessionId=null; state.messages=[];
   $("#chatTitle").textContent="New chat";
@@ -1394,7 +1337,6 @@ $("#clearChats").addEventListener("click",async()=>{
 });
 $("#search").addEventListener("input",e=>loadSessions(e.target.value.trim()));
 $("#exportBtn").addEventListener("click",()=>{ if(state.sessionId) location.href="/api/export/"+state.sessionId; });
-
 /* ----------------------------------------------------------------- chat */
 const input=$("#input"), sendBtn=$("#sendBtn");
 function autosize(){ input.style.height="auto"; input.style.height=Math.min(input.scrollHeight,190)+"px"; }
@@ -1403,10 +1345,8 @@ input.addEventListener("keydown",e=>{
   if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){ e.preventDefault(); send(); }
 });
 sendBtn.addEventListener("click",()=>{ state.streaming?stop():send(); });
-
 let controller=null;
 function stop(){ if(controller) controller.abort(); }
-
 async function send(){
   const text=input.value.trim();
   if(!text||state.streaming) return;
@@ -1419,7 +1359,6 @@ async function send(){
   t.innerHTML='<span class="caret"></span>';
   let acc="", lastStep=null;
   setSend(true);
-
   controller=new AbortController();
   try{
     const res=await fetch("/api/chat",{
@@ -1496,7 +1435,6 @@ function setSend(busy){
     ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>'
     : '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>';
 }
-
 /* ---------------------------------------------------------------- voice */
 /* Push-to-talk mic -> 16 kHz mono PCM WAV (encoded here in JS, so the server
    needs no ffmpeg) -> /api/voice/stt. Replies can be spoken back with piper. */
@@ -1510,7 +1448,6 @@ function resetFoot(){
   clearTimeout(footTimer);
   footTimer=setTimeout(()=>footNote(FOOT_DEFAULT),4000);
 }
-
 async function loadVoice(){
   let v; try{ v=await api("/api/voice"); }catch(e){ return; }
   voice.stt=!!v.stt; voice.tts=!!v.tts;
@@ -1526,7 +1463,6 @@ async function loadVoice(){
   if(document.activeElement!==$("#voiceModel")) $("#voiceModel").value=v.stt_model||"small.en";
   if(document.activeElement!==$("#voiceName")) $("#voiceName").value=v.piper_voice||"en_US-lessac-medium";
 }
-
 function fillVoicePickers(v){
   const m=$("#voiceModel"), n=$("#voiceName");
   const keep=(sel,list,cur,fallback)=>{
@@ -1548,7 +1484,6 @@ speakBtn.addEventListener("click",async ()=>{
   if(!voice.tts && voice.playing){ voice.playing.pause(); voice.playing=null; }
   toast(voice.tts?"Anya will speak replies aloud":"Replies are silent again");
 });
-
 function wavEncode(samples,sampleRate){
   /* Float32 [-1,1] -> 16-bit mono PCM WAV bytes */
   const n=samples.length, buf=new ArrayBuffer(44+n*2), v=new DataView(buf);
@@ -1562,7 +1497,6 @@ function wavEncode(samples,sampleRate){
   for(let i=0;i<n;i++){ const s=Math.max(-1,Math.min(1,samples[i])); v.setInt16(o,s<0?s*0x8000:s*0x7FFF,true); o+=2; }
   return new Blob([buf],{type:"audio/wav"});
 }
-
 async function micStart(){
   try{
     voice.stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true}});
@@ -1581,7 +1515,6 @@ async function micStart(){
   micBtn.title="Listening… click to stop";
   footNote("Listening… click the mic when you're done");
 }
-
 function micStop(){
   voice.recording=false;
   micBtn.classList.remove("rec");
@@ -1594,9 +1527,7 @@ function micStop(){
   const blob=wavEncode(out,voice.ctx.sampleRate||16000);
   transcribe(blob);
 }
-
 micBtn.addEventListener("click",()=>{ voice.recording?micStop():micStart(); });
-
 async function transcribe(blob){
   footNote("Transcribing…");
   try{
@@ -1609,7 +1540,6 @@ async function transcribe(blob){
     input.focus(); resetFoot();
   }catch(e){ toast(e.message,true); resetFoot(); }
 }
-
 async function speak(text){
   /* speak a finished reply; strip code blocks so she doesn't read hex dumps */
   if(!voice.tts||!text) return;
@@ -1627,14 +1557,11 @@ async function speak(text){
     voice.playing.play().catch(()=>{});
   }catch(e){}
 }
-
 /* ---------------------------------------------------------------- status */
 function setDot(el,cls){ el.className="dot "+cls; }
-
 async function loadStatus(){
   let s; try{ s=await api("/api/status"); }catch(e){ return; }
   state.status=s; state.profiles=s.profiles;
-
   /* Theme: the early inline script already painted from localStorage. If this is
      the first run (nothing saved yet), adopt the server's stored choice. */
   try{
@@ -1642,14 +1569,12 @@ async function loadStatus(){
       applyTheme(s.ui_theme, s.ui_accent||"", false);
     }
   }catch(e){}
-
   const gpuPct = s.gpu_total_mb? Math.round(s.gpu_used_mb/s.gpu_total_mb*100):0;
   $("#vramBar").style.width=gpuPct+"%";
   $("#vramTxt").textContent=s.gpu_used_mb? (gb(s.gpu_used_mb)+" / "+gb(s.gpu_total_mb)):"n/a";
   const ramPct = s.ram_total_gb? Math.round(s.ram_used_gb/s.ram_total_gb*100):0;
   $("#ramBar").style.width=ramPct+"%";
   $("#ramTxt").textContent=gb(s.ram_used_gb*1024)+" / "+gb(s.ram_total_gb*1024);
-
   let cls="off", txt="off";
   if(s.starting){ cls="busy"; txt="loading model…"; }
   else if(s.start_error){ cls="err"; txt="failed to load"; }
@@ -1657,11 +1582,9 @@ async function loadStatus(){
   else { cls="off"; txt="asleep"; }
   setDot($("#footDot"),cls); setDot($("#topDot"),cls);
   $("#footTxt").textContent = txt + (s.backend==="ollama"?" · ollama":"");
-
   const p=s.profiles[s.profile]||{};
   $("#profLabel").textContent = s.starting? "Loading…" : (p.label||s.profile);
   $("#tpsTxt").textContent = s.last_tps? ("· "+s.last_tps.toFixed(1)+" tok/s") : "";
-
   // panel gauges
   $("#gVram").textContent = s.gpu_anya_mb? (gb(s.gpu_anya_mb)+" (Anya) · "+gb(s.gpu_used_mb)+" total") : gb(s.gpu_used_mb)+" used";
   $("#gVramBar").style.width=gpuPct+"%";
@@ -1670,14 +1593,12 @@ async function loadStatus(){
   $("#gTps").textContent = s.last_tps? s.last_tps.toFixed(1)+" tokens/sec":"not measured yet";
   $("#gState").textContent = s.starting? "loading model…" : (s.start_error? s.start_error : (s.running? "running · up "+Math.floor(s.uptime_s/60)+"m":"stopped"));
   $("#busyBar").style.display = s.starting? "":"none";
-
   renderPresets();
   if(document.activeElement!==$("#sysPrompt")) $("#sysPrompt").value=s.system_prompt||"";
   $("#backendSel").value=s.backend||"llama";
   $("#idleSel").value=String(s.idle_unload_min||0);
   $("#aboutLine").textContent = (s.model||"")+" · "+(s.gpu_name||"")+" · backend: "+s.backend
     + (s.version? " · v"+s.version : "");
-
   // web browsing state
   const on = !!s.web_enabled;
   $("#webLbl").textContent = on? "Web on" : "Web off";
@@ -1690,7 +1611,6 @@ async function loadStatus(){
   if(document.activeElement!==$("#webEnabled")) $("#webEnabled").checked = on;
   if(document.activeElement!==$("#webPages")) $("#webPages").value = String(s.web_max_pages||3);
   if(document.activeElement!==$("#webChars")) $("#webChars").value = String(s.web_chars||1400);
-
   // library: the GitHub repos she has read, and their settings
   const libOn=!!s.library_enabled, lib=s.library||{}, repos=lib.repos||[];
   $("#libLbl").textContent = libOn? ("Library"+(repos.length? " ("+repos.length+")":"")) : "Library off";
@@ -1707,14 +1627,12 @@ async function loadStatus(){
     ? ((lib.count||0)+" repo"+(lib.count===1?"":"s")+" · "+(lib.files||0)+" files · "
        +fmtBytes(lib.bytes||0)+" · in "+lib.root)
     : "";
-
   // projects: refresh the "what she's working on" view and the history list
   renderProjects();
   renderLibrary();
   fillRemote(s.remote);
   renderUpdate(s.update);
   renderPhoneApp(s.phone_app);
-
   // model: which .gguf is loaded, the others we can find, and the layer range
   maxNgl = s.max_ngl||28;
   if(ngl) ngl.max=String(maxNgl);
@@ -1724,7 +1642,6 @@ async function loadStatus(){
   renderMemory();
   return s;
 }
-
 function renderModels(){
   const sel=$("#modelSel"); if(!sel) return;
   const list=(state.status&&state.status.models)||[];
@@ -1748,9 +1665,9 @@ function renderModels(){
     ? (active.name+" ("+gb(active.size_mb)+", "+active.family+", "+active.layers+" layers)")
     : "no model";
   const md=$("#modelDir");
+  const rms=$("#respMode"); if(rms && state.status?.response_mode){ rms.value = state.status.response_mode; rms.onchange = async ()=>{ try{ await jpost("/api/settings",{response_mode:rms.value}); toast("Mode: "+rms.value);}catch(e){toast(e.message,true);}}; }
   if(md && state.status&&state.status.models_dir) md.textContent=state.status.models_dir;
 }
-
 function renderMemory(){
   const m=(state.status&&state.status.memory)||{};
   const on=!!m.enabled;
@@ -1778,7 +1695,6 @@ function renderMemory(){
     box.appendChild(row);
   }
 }
-
 function renderPresets(){
   const box=$("#presets"); if(!box) return;
   const s=state.status;
@@ -1803,7 +1719,6 @@ $("#presets").addEventListener("click",async e=>{
   const b=e.target.closest(".preset"); if(!b) return;
   await applyProfile(b.dataset.k);
 });
-
 $("#applyModel").addEventListener("click",async ()=>{
   const sel=$("#modelSel"), path=sel&&sel.value; if(!path) return;
   const m=(((state.status||{}).models)||[]).find(x=>x.path===path)||{};
@@ -1822,7 +1737,6 @@ $("#rescanModels").addEventListener("click",async ()=>{
   await loadStatus();
   toast("Rescanned the model folder");
 });
-
 $("#memAdd").addEventListener("click",async ()=>{
   const v=$("#memInput").value.trim(); if(!v) return;
   try{
@@ -1849,7 +1763,6 @@ $("#memLearn").addEventListener("change",async e=>{
        await loadStatus(); }
   catch(err){ toast(err.message,true); }
 });
-
 async function applyProfile(k){
   try{
     toast("Switching to "+((state.profiles[k]||{}).label||k)+"…");
@@ -1871,7 +1784,6 @@ async function waitReady(){
   }
   toast("Taking longer than expected — check S:\\tools\\logs",true);
 }
-
 /* --------------------------------------------------------------- the panel */
 function openPanel(tab){
   $("#panel").classList.add("show"); $("#backdrop").classList.add("show");
@@ -1912,7 +1824,6 @@ function switchTab(name){
   if(name==="settings"){ fillRemote((state.status||{}).remote); renderUpdate((state.status||{}).update); renderPhoneApp((state.status||{}).phone_app); }
 }
 $$(".tab").forEach(t=>t.addEventListener("click",()=>switchTab(t.dataset.tab)));
-
 /* fine-tune controls */
 var ngl=$("#nglRange");
 var maxNgl=28;
@@ -1933,7 +1844,6 @@ function nglEstimate(){
 }
 ngl.addEventListener("input",nglEstimate);
 $("#tempRange").addEventListener("input",e=>{ $("#tempVal").textContent=(e.target.value/100).toFixed(2); });
-
 $("#applyCustom").addEventListener("click",async ()=>{
   try{
     await jpost("/api/settings",{
@@ -1948,7 +1858,6 @@ $("#applyCustom").addEventListener("click",async ()=>{
     toast("Custom profile applied");
   }catch(e){ toast(e.message,true); }
 });
-
 $("#saveSettings").addEventListener("click",async ()=>{
   try{
     const body={
@@ -1983,7 +1892,6 @@ $("#saveSettings").addEventListener("click",async ()=>{
     loadVoice();
   }catch(e){ toast(e.message,true); }
 });
-
 /* --- settings: unsaved-changes hint and a prompt reset ---- */
 function settingsDirty(on){
   const n=$("#saveNote"); if(!n) return;
@@ -2005,21 +1913,17 @@ $("#resetPrompt").addEventListener("click",()=>{
   settingsDirty(true);
   toast("Default prompt restored — press Save settings");
 });
-
 /* -------------------------------------------------------------- projects */
 function projStatus(){ return (state.status||{}).projects || {}; }
-
 function renderProjects(){
   const st=state.status||{}, p=st.projects||{}, list=p.projects||[];
   if(!st.profile) return;                 // the first status hasn't arrived yet
   const on=!!st.projects_enabled;
-
   $("#projLbl").textContent = on? ("Projects"+(list.length? " ("+list.length+")":"")) : "Projects off";
   $("#projBtn").classList.toggle("on", on && list.length>0);
   if(document.activeElement!==$("#projEnabled")) $("#projEnabled").checked=on;
   if(document.activeElement!==$("#projRoot")) $("#projRoot").value=st.projects_root||p.root||"";
   $("#projRootNote").textContent = p.root? ("Everything lives in "+p.root) : "";
-
   /* --- what she's working on right now */
   const cur=p.current_project||{}, act=p.activity||{};
   const cw=$("#curWork");
@@ -2042,7 +1946,6 @@ function renderProjects(){
       +'<br><span style="color:var(--dim);font-size:12.5px">'+bits.join(" · ")+"</span>"
       +(act2? '<br><span class="plink" style="font-size:12.5px">'+act2+"</span>":"");
   }
-
   /* --- the project history list --- */
   const box=$("#projList");
   const sum=$("#projSummary");
@@ -2080,7 +1983,6 @@ function renderProjects(){
       box.appendChild(el);
     }
   }
-
   /* --- recent activity feed */
   const feed=$("#activity"), items=(p.feed||[]).slice().reverse();
   if(!items.length){ feed.innerHTML='<div class="note">Nothing yet.</div>'; }
@@ -2088,16 +1990,13 @@ function renderProjects(){
     feed.innerHTML=items.map(e=>'<div class="frow"><span class="k">'+esc(e.kind||"")
       +'</span><span>'+esc(e.text||"")+"</span></div>").join("");
   }
-
   if(state.projId && !list.some(x=>x.id===state.projId)){ state.projId=null; }
 }
-
 $("#projBtn").addEventListener("click",()=>openPanel("projects"));
 $("#projList").addEventListener("click",e=>{
   const card=e.target.closest(".pcard"); if(!card) return;
   openProject(card.dataset.id);
 });
-
 async function openProject(id){
   state.projId=id;
   state.buildLog=""; state.buildErr=false;
@@ -2111,19 +2010,16 @@ async function openProject(id){
     renderDetail(p);
   }catch(e){ $("#pdBody").innerHTML='<div class="note">'+esc(e.message)+"</div>"; }
 }
-
 async function refreshProject(){
   if(!state.projId) return;
   try{ renderDetail(await api("/api/projects/"+encodeURIComponent(state.projId))); }catch(e){}
 }
-
 function renderDetail(p){
   state.projDoc=p;
   $("#pdTitle").textContent=p.name;
   const tasks=p.tasks||[];
   const c={todo:0,doing:0,done:0};
   tasks.forEach(t=>{const s=t.status||"todo"; c[s]=(c[s]||0)+1;});
-
   const taskRows = tasks.length
     ? '<div class="tasks">'+tasks.map(t=>{
         const s=t.status||"todo";
@@ -2133,7 +2029,6 @@ function renderDetail(p){
           +'<span class="st" data-cycle="'+esc(t.id)+'">'+esc(s)+"</span></div>";
       }).join("")+"</div>"
     : '<div class="note">No tasks yet — add one below, or ask Anya to plan this project.</div>';
-
   let buildBlock="";
   if(p.can_build){
     const apk=p.apk||{}, lb=p.last_build||{};
@@ -2146,7 +2041,6 @@ function renderDetail(p){
       +'<div class="note">'+note+"</div>"
       +'<div id="buildLog" class="log" style="display:none"></div></div>';
   }
-
   const files=p.files||[];
   const filesBlock='<div class="sec" style="margin-top:20px"><label>Files ('+files.length+")</label>"
     + (files.length
@@ -2154,14 +2048,12 @@ function renderDetail(p){
             +esc(f.path)+'<span style="color:var(--dim)"> · '+f.bytes+" b</span></div>").join("")+"</div>"
         : '<div class="note">empty</div>')
     +'<div id="fileView"></div></div>';
-
   const log=(p.log||[]).slice(-8).reverse();
   const histBlock = log.length
     ? '<div class="sec" style="margin-top:20px"><label>History</label><div class="feed">'
       +log.map(e=>'<div class="frow"><span class="k">'+esc(e.kind||"")
         +"</span><span>"+esc(e.text||"")+"</span></div>").join("")+"</div></div>"
     : "";
-
   const autoRunning=!!state.autoRunning;
   const autoSec='<div class="sec" style="margin-top:20px"><label>Unattended work</label>'
     +'<div class="note">She keeps taking one small step after another on her own — '
@@ -2171,7 +2063,6 @@ function renderDetail(p){
     +'<div id="autoLog" class="log'+(state.autoErr?" err":"")+'" '
     +'style="display:'+((state.autoLog||autoRunning)?"":"none")+'">'
     +esc(state.autoLog||(autoRunning?"Thinking…":""))+'</div></div>';
-
   $("#pdBody").innerHTML =
       '<div class="note">'+esc(p.path)+"</div>"
     + '<div class="row2" style="margin-top:0">'
@@ -2191,7 +2082,6 @@ function renderDetail(p){
       + '<button class="btn" data-act="addtask">Add</button></div>'
     + "</div>"
     + autoSec + buildBlock + filesBlock + histBlock;
-
   const bl=$("#buildLog");
   if(bl && state.buildLog){
     bl.style.display=""; bl.className="log"+(state.buildErr? " err":"");
@@ -2200,7 +2090,6 @@ function renderDetail(p){
   const al=$("#autoLog");
   if(al){ al.scrollTop=al.scrollHeight; }
 }
-
 $("#pdBody").addEventListener("click",e=>{
   const f=e.target.closest("[data-file]");
   if(f) return viewFile(f.getAttribute("data-file"));
@@ -2224,7 +2113,6 @@ $("#pdBody").addEventListener("change",e=>{
 $("#pdBody").addEventListener("keydown",e=>{
   if(e.key==="Enter"&&e.target.id==="pdNewTask"){ e.preventDefault(); addTask(); }
 });
-
 async function setCurrent(){
   try{
     await jpost("/api/projects/"+state.projId+"/current",{});
@@ -2263,7 +2151,6 @@ async function viewFile(rel){
       +(d.truncated? '<div class="note">(cut short — showing the first part)</div>':"");
   }catch(e){ box.innerHTML='<div class="note">'+esc(e.message)+"</div>"; }
 }
-
 async function buildProject(){
   if(state.projBuilding) return toast("A build is already running",true);
   state.projBuilding=true;
@@ -2309,7 +2196,6 @@ async function buildProject(){
     await loadStatus(); await refreshProject();
   }
 }
-
 /* --------------------------------------------------- open folder / delete */
 async function revealProject(){
   if(!state.projId) return;
@@ -2318,7 +2204,6 @@ async function revealProject(){
     toast("Opened "+r.path);
   }catch(e){ toast(e.message,true); }
 }
-
 async function deleteProject(){
   const p=state.projDoc||{};
   if(state.autoRunning){ toast("Stop her first, then delete",true); return; }
@@ -2332,7 +2217,6 @@ async function deleteProject(){
     await loadStatus();
   }catch(e){ toast(e.message,true); }
 }
-
 /* --------------------------------------------------- unattended working */
 function autoAppend(s,bad){
   state.autoLog+=s;
@@ -2343,7 +2227,6 @@ function autoAppend(s,bad){
     log.textContent=state.autoLog; log.scrollTop=log.scrollHeight;
   }
 }
-
 function onAutoEvent(ev){
   if(ev.type==="step") autoAppend((state.autoLog?"\n":"")+"── step "+ev.n+" ──\n");
   else if(ev.type==="token") autoAppend(ev.text||"");
@@ -2360,21 +2243,17 @@ function onAutoEvent(ev){
       +(ev.steps===1?"":"s")+(ev.reason? " ("+ev.reason+")":"")+"\n", !ev.ok);
   }else if(ev.type==="error") autoAppend("\nError: "+ev.message+"\n", true);
 }
-
 async function stopAuto(){ if(state.autoAbort) state.autoAbort.abort(); }
-
 async function startAuto(){
   if(state.autoRunning) return stopAuto();
   if(!state.projId) return;
   const goalEl=$("#autoGoal");
   const goal=((goalEl&&goalEl.value)||"").trim();
-
   state.autoRunning=true; state.autoErr=false; state.autoLog="";
   const b0=document.querySelector('#pdBody [data-act="auto"]');
   if(b0){ b0.textContent="Stop working"; b0.classList.remove("primary"); }
   autoAppend("Starting…\n");
   const ctrl=new AbortController(); state.autoAbort=ctrl;
-
   try{
     const res=await fetch("/api/projects/"+encodeURIComponent(state.projId)+"/auto",{
       method:"POST",headers:{"Content-Type":"application/json"},
@@ -2409,7 +2288,6 @@ async function startAuto(){
     if(state.projId) await refreshProject();
   }
 }
-
 $("#createProj").addEventListener("click",async ()=>{
   const name=$("#projName").value.trim();
   if(!name) return toast("Give the project a name first",true);
@@ -2424,7 +2302,6 @@ $("#createProj").addEventListener("click",async ()=>{
   }catch(e){ toast(e.message,true); }
   finally{ btn.disabled=false; btn.textContent="Create Android app"; }
 });
-
 /* --- approvals (writes Anya wants to make outside the workspace) */
 async function loadApprovals(){
   let items=[];
@@ -2455,17 +2332,14 @@ $("#approvals").addEventListener("click",async e=>{
     await loadApprovals(); await loadStatus();
   }catch(e){ toast(e.message,true); }
 });
-
 /* ---------------------------------------------------------------- library */
 function libStatus(){ return (state.status||{}).library || {}; }
-
 function renderLibrary(){
   const st=state.status||{}, lib=st.library||{}, list=lib.repos||[];
   if(!st.profile) return;                 // the first status hasn't arrived yet
   const on=!!st.library_enabled;
   const tools=$("#libTools");
   if(tools) tools.style.display = (list.length && on)? "":"none";
-
   const box=$("#libList");
   if(!list.length){
     box.innerHTML='<div class="note">'+(on
@@ -2488,18 +2362,15 @@ function renderLibrary(){
       box.appendChild(el);
     }
   }
-
   const note=$("#libExportNote");
   if(note) note.textContent = list.length
     ? ("Training data is written to dataset\\ as JSONL. "+fmtBytes(lib.bytes||0)+" of source saved.")
     : "";
-
   if(state.libId && !list.some(x=>x.id===state.libId)){
     state.libId=null; state.libDoc=null;
     $("#libDetail").style.display="none";
   }
 }
-
 $("#libBtn").addEventListener("click",()=>openPanel("library"));
 $("#libList").addEventListener("click",e=>{
   const card=e.target.closest(".pcard"); if(!card) return;
@@ -2508,7 +2379,6 @@ $("#libList").addEventListener("click",e=>{
 $("#repoInput").addEventListener("keydown",e=>{
   if(e.key==="Enter"){ e.preventDefault(); readRepo(); }
 });
-
 async function readRepo(){
   const raw=$("#repoInput").value.trim();
   if(!raw) return toast("Paste a repo first, e.g. github.com/JetBrains/kotlin",true);
@@ -2561,7 +2431,6 @@ async function readRepo(){
   }catch(e){ append("\n"+e.message+"\n"); toast(e.message,true); }
   finally{ btn.disabled=false; btn.textContent="Read repo"; }
 }
-
 async function openRepo(id){
   state.libId=id; state.libDoc=null;
   $("#libDetail").style.display="";
@@ -2571,7 +2440,6 @@ async function openRepo(id){
   try{ renderLibDetail(await api("/api/library/"+encodeURIComponent(id))); }
   catch(e){ $("#ldBody").innerHTML='<div class="note">'+esc(e.message)+"</div>"; }
 }
-
 function renderLibDetail(d){
   state.libDoc=d;
   $("#ldTitle").textContent=d.owner+"/"+d.repo;
@@ -2594,7 +2462,6 @@ function renderLibDetail(d){
     + '<div class="sec" style="margin-top:16px"><label>Files</label>'+list
       + '<div id="ldFile"></div></div>';
 }
-
 $("#ldBody").addEventListener("click",e=>{
   const f=e.target.closest("[data-file]");
   if(f) return viewLibFile(f.getAttribute("data-file"));
@@ -2605,7 +2472,6 @@ $("#ldBody").addEventListener("click",e=>{
   if(act==="reveal") return revealRepo();
   if(act==="delete") return deleteRepo();
 });
-
 async function viewLibFile(rel){
   const box=$("#ldFile"); if(!box) return;
   box.innerHTML='<div class="note">Opening '+esc(rel)+"…</div>";
@@ -2616,7 +2482,6 @@ async function viewLibFile(rel){
       +(d.truncated? '<div class="note">(cut short — showing the first part)</div>':"");
   }catch(e){ box.innerHTML='<div class="note">'+esc(e.message)+"</div>"; }
 }
-
 async function exportRepo(){
   if(!state.libId) return;
   const btn=document.querySelector('#ldBody [data-act="export"]');
@@ -2627,7 +2492,6 @@ async function exportRepo(){
   }catch(e){ toast(e.message,true); }
   finally{ if(btn){ btn.disabled=false; btn.textContent="Make training data"; } }
 }
-
 async function revealRepo(){
   if(!state.libId) return;
   try{
@@ -2635,7 +2499,6 @@ async function revealRepo(){
     toast("Opened "+r.path);
   }catch(e){ toast(e.message,true); }
 }
-
 async function deleteRepo(){
   if(!state.libId) return;
   const d=state.libDoc||{};
@@ -2649,7 +2512,6 @@ async function deleteRepo(){
     await loadStatus();
   }catch(e){ toast(e.message,true); }
 }
-
 $("#exportAll").addEventListener("click",async ()=>{
   const btn=$("#exportAll");
   btn.disabled=true; btn.textContent="Writing…";
@@ -2659,7 +2521,6 @@ $("#exportAll").addEventListener("click",async ()=>{
   }catch(e){ toast(e.message,true); }
   finally{ btn.disabled=false; btn.textContent="Export all as training data"; }
 });
-
 /* ---------------------------------------------------------------- site */
 async function renderSite(){
   const st=state.status||{};
@@ -2695,7 +2556,6 @@ $("#sitePush").addEventListener("click",async ()=>{
   try{ const r=await jpost("/api/site/push",{message:"Update site from Anya UI"}); if(msg) msg.textContent=r.message||("ok: "+r.ok); toast(r.ok?"Pushed":"Push failed", !r.ok); await renderSite(); }
   catch(e){ if(msg) msg.textContent=e.message; toast(e.message,true); }
 });
-
 /* ---------------------------------------------------------------- themes */
 /* Nitro-style presets. "full" themes repaint every surface; the rest just swap
    the accent family. applyTheme() sets data-theme on <html> and, when a custom
@@ -2733,11 +2593,9 @@ const store = (()=>{
 })();
 let curTheme = store.get("anya-theme") || "midnight";
 let curAccent = store.get("anya-accent") || "";
-
 function hexRgb(h){ const n=parseInt(h.slice(1),16); return [n>>16&255,n>>8&255,n&255]; }
 function clamp(v){ return Math.max(0,Math.min(255,Math.round(v))); }
 function rgbStr(a,f){ return "rgb("+clamp(a[0]*f)+","+clamp(a[1]*f)+","+clamp(a[2]*f)+")"; }
-
 function applyTheme(id, accent, save){
   curTheme = id; curAccent = accent||"";
   const html = document.documentElement;
@@ -2755,13 +2613,11 @@ function applyTheme(id, accent, save){
   document.body.classList.add("theme-anim");
   clearTimeout(window.__themeT);
   window.__themeT=setTimeout(()=>document.body.classList.remove("theme-anim"),380);
-
   try{
     store.set("anya-theme", id);
     if(curAccent) store.set("anya-accent", curAccent);
     else store.del("anya-accent");
   }catch(e){}
-
   const pick=$("#accentPick"), hex=$("#accentHex");
   if(pick && hex){
     pick.value = curAccent || "#7c5cff";
@@ -2771,7 +2627,6 @@ function applyTheme(id, accent, save){
     jpost("/api/settings",{ui_theme:id, ui_accent:curAccent}).catch(()=>{});
   }
 }
-
 function renderThemes(){
   const grid=$("#themeGrid"); if(!grid) return;
   grid.innerHTML = THEMES.map(t=>`
@@ -2796,11 +2651,9 @@ function renderThemes(){
     });
   }
 }
-
 $("#themeBtn")?.addEventListener("click",()=>openPanel("themes"));
 $("#accentPick")?.addEventListener("input",e=>{ applyTheme(curTheme, e.target.value, true); });
 $("#accentReset")?.addEventListener("click",()=>{ applyTheme(curTheme, "", true); renderThemes(); toast("Back to the theme's own accent"); });
-
 /* ---------------------------------------------------------------- chrome */
 /* On a phone the sidebar is a drawer; on the desktop it's a column. */
 const PHONE = ()=> window.matchMedia("(max-width:860px)").matches;
@@ -2815,7 +2668,6 @@ $("#toggleSidebar").addEventListener("click",toggleDrawer);
 $("#sideScrim")?.addEventListener("click",closeDrawer);
 window.addEventListener("resize",()=>{ if(!PHONE()) $("#sideScrim").classList.remove("show"); });
 if(PHONE()) $("#sidebar").classList.add("hidden");   /* start closed on a phone */
-
 /* section nav ("slider") in the Power tab: click to jump, scroll to highlight */
 document.querySelectorAll(".sec-nav").forEach(nav=>{
   const body=document.querySelector("#panel .panel-body");
@@ -2848,7 +2700,6 @@ document.querySelectorAll(".sec-nav").forEach(nav=>{
     });
   },{passive:true});
 })();
-
 /* ------------------------------------------------------ phone access + updates */
 function fillRemote(r){
   if(!r) return;
@@ -2858,7 +2709,6 @@ function fillRemote(r){
   if(document.activeElement!==$("#remoteTunnelStart")) $("#remoteTunnelStart").checked=!!r.tunnel_on_start;
   const disc=$("#remoteDiscovery");
   if(disc && document.activeElement!==disc) disc.checked = r.discovery!==false;
-
   const url=r.tunnel_url||r.tailscale_url||r.lan_url||"";
   const withKey = url? url+(url.includes("?")?"&":"?")+"k="+encodeURIComponent(r.token) : "";
   $("#remoteInfo").style.display = r.enabled? "":"none";
@@ -2881,7 +2731,6 @@ function fillRemote(r){
     note += ' (cloudflared isn\'t installed yet — press Apply to fetch it)';
   $("#remoteNote").innerHTML=note;
 }
-
 async function applyRemote(){
   try{
     const body={
@@ -2923,7 +2772,6 @@ $("#remoteCopy")?.addEventListener("click",()=>{
   const u=$("#remoteUrl").value;
   navigator.clipboard.writeText(u).then(()=>toast("Link copied"),()=>toast("Copy failed",true));
 });
-
 function renderPhoneApp(p){
   const note=$("#phoneNote"), dl=$("#phoneDownload"), ready=$("#phoneReady");
   if(!p){ note.textContent="Not built yet."; dl.style.display="none"; ready.style.display="none"; return; }
@@ -2945,7 +2793,6 @@ function renderPhoneApp(p){
     ready.style.display="none";
   }
 }
-
 let phoneBuilding=false;
 async function buildPhoneApp(){
   if(phoneBuilding) return;
@@ -2990,7 +2837,6 @@ $("#phoneQrRefresh")?.addEventListener("click",()=>{
   const qr=$("#phoneQr"); if(qr){ qr.dataset.for=""; }
   renderPhoneApp((state.status||{}).phone_app);
 });
-
 function renderUpdate(u){
   const note=$("#updateNote"), apply=$("#updateApply"), btn=$("#updateBtn");
   if(!u){ note.textContent="Not checked yet."; apply.style.display="none"; btn.style.display="none"; return; }
@@ -3025,7 +2871,6 @@ $("#updateApply")?.addEventListener("click",async()=>{
   }catch(e){ log.textContent="Update failed: "+e.message; toast(e.message,true); }
   $("#updateApply").disabled=false;
 });
-
 /* ------------------------------------------------------------------ boot */
 (async function boot(){
   autosize();

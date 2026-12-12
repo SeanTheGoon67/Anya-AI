@@ -73,8 +73,9 @@ def anya_version() -> str:
         return ANYA_VERSION
 
 SYSTEM_PROMPT = (
-    "You are Anya, a friendly assistant that runs entirely on the user's own PC. "
-    "Your name is Anya.\n\n"
+    "You are Anya Blumer (Anya for short). You were created by Sean Blumer, and your "
+    "last name comes from him: if anyone asks about your last name, say you get it "
+    "from your creator, Sean Blumer.\n\n"
     "You are a normal chatbot AND a coding helper:\n"
     "- If the user is just chatting, answer in natural, warm, conversational prose. "
     "Do not dump code.\n"
@@ -255,6 +256,7 @@ DEFAULTS: dict = {
     "voice_piper_voice": "en_US-lessac-medium",  # piper voice in S:\voices\piper
     "voice_device": "cpu",           # STT device: cpu (default, shares the GPU badly
                                      # with the LLM) or cuda (fast, needs free VRAM)
+    "response_mode": "auto",         # auto / code / speak
     "memory_enabled": True,          # remember durable facts about the user
     "memory_learn": True,            # learn new facts automatically after replies
     "memory_dir": r"S:\anya-memory",  # where the facts file lives
@@ -1097,7 +1099,14 @@ class Backend:
         """Stream a completion. Returns {tokens, tps, text}."""
         self.last_activity = time.time()
         prof = cfg().get("profile", "balanced")
-        ctx = PROFILES.get(prof, PROFILES["balanced"])["ctx"] or 4096
+        if prof == "custom":
+            c = cfg().get("custom", {})
+            ctx = int(c.get("ctx", 4096) or 4096)
+            ngl = int(c.get("ngl", 0) or 0)
+        else:
+            p = PROFILES.get(prof, PROFILES["balanced"])
+            ctx = int(p.get("ctx", 4096) or 4096)
+            ngl = int(p.get("ngl", 99) or 99)
         msgs = self._trim(messages, ctx)
         temp = float(cfg().get("temperature", 0.6) if temperature is None
                      else temperature)
@@ -1106,7 +1115,7 @@ class Backend:
             url = self.base + "/api/chat"
             body = {"model": cfg()["ollama_model"], "messages": msgs, "stream": True,
                     "options": {"temperature": temp, "num_ctx": ctx,
-                                "num_gpu": PROFILES.get(prof, {}).get("ngl", 99)}}
+                                "num_gpu": ngl}}
         else:
             url = self.base + "/v1/chat/completions"
             body = {"model": "anya", "messages": msgs, "stream": True,
@@ -2190,6 +2199,7 @@ class Handler(BaseHTTPRequestHandler):
                 st["version"] = anya_version()
                 st["remote"] = remote_status()
                 st["update"] = updater.cached()
+                st["response_mode"] = cfg().get("response_mode", "auto")
                 st["phone_app"] = phone_status()
                 return self._json(st)
 
@@ -2623,6 +2633,10 @@ class Handler(BaseHTTPRequestHandler):
                         _config["voice_stt"] = bool(body["voice_stt"])
                     if "voice_tts" in body:
                         _config["voice_tts"] = bool(body["voice_tts"])
+                    if "response_mode" in body:
+                        m = str(body["response_mode"] or "auto")
+                        if m in ("auto", "code", "speak"):
+                            _config["response_mode"] = m
                     if "voice_stt_model" in body:
                         _config["voice_stt_model"] = str(body["voice_stt_model"]).strip() or "small.en"
                     if "voice_piper_voice" in body:
@@ -2907,6 +2921,11 @@ class Handler(BaseHTTPRequestHandler):
         proj_on = projects_enabled()
         lib_on = library_enabled()
         system = cfg().get("system_prompt", SYSTEM_PROMPT)
+        rmode = cfg().get("response_mode", "auto")
+        if rmode == "code":
+            system += "\n\nRESPONSE MODE: CODE ONLY. Focus primarily on providing correct, well-formatted code. Explain briefly if needed, but prioritize code blocks with language tags. Keep conversation minimal."
+        elif rmode == "speak":
+            system += "\n\nRESPONSE MODE: SPEAKING. Prioritize natural, conversational speech. Avoid dumping large code blocks unless explicitly asked. When you do share code, explain it conversationally and keep it concise. Speak as if talking, not writing documentation."
         if web_on:
             system = system + WEB_PROMPT
         if proj_on:
